@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holistic Cell Wellbeing · Aura & Chakra Healing, Reflexology, Acupuncture</title>
+  <meta name="description" content="Balanced Chakras. Balanced Life. AYUSH Certified Yoga Teacher, Foot Reflexology Specialist, Acupuncturist & Holistic Health Consultant. Personalized plans designed after a short consultation." />
+  <meta name="theme-color" content="#6C4CCF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0a10;
+      --ink:#E8E6F2;
+      --muted:#B7B4C6;
+      --primary:#8A7BFA; /* royal violet */
+      --accent:#39E2B6;  /* mint */
+      --glass:rgba(255,255,255,0.08);
+      --stroke:rgba(255,255,255,0.12);
+      --shadow:0 10px 30px rgba(0,0,0,0.45);
+      --radius:22px;
+
+      /* Chakra palette */
+      --root:#D64C4C;
+      --sacral:#F28C28;
+      --solar:#E1C100;
+      --heart:#32C48D;
+      --throat:#41B3E6;
+      --third:#6F69F6;
+      --crown:#B375FF;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink); background:radial-gradient(1200px 600px at 70% -10%, #2b224d33, transparent),
+                              radial-gradient(900px 500px at 10% 10%, #1f254433, transparent),
+                              linear-gradient(180deg, #0b0a10 0%, #0a0a11 100%);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    .container{width:min(1200px, 92vw); margin:0 auto}
+    header.nav{
+      position:sticky; top:0; z-index:60; backdrop-filter:saturate(150%) blur(14px);
+      border-bottom:1px solid var(--stroke); background:linear-gradient(180deg, rgba(13,11,18,0.6), rgba(13,11,18,0.35));
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:40px; height:40px; border-radius:12px; background:conic-gradient(from 0deg, var(--root), var(--sacral), var(--solar), var(--heart), var(--throat), var(--third), var(--crown), var(--root)); box-shadow:0 0 0 2px #ffffff22, 0 8px 24px #0007}
+    .brand h1{font-family:"Playfair Display", serif; font-weight:800; letter-spacing:.3px; font-size:20px; margin:0}
+    nav a{padding:10px 14px; border-radius:12px; color:var(--muted)}
+    nav a:hover{background:#ffffff10; color:var(--ink)}
+    .cta{display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:14px; background:linear-gradient(135deg, var(--primary), #5A4AE6); color:white; font-weight:600; box-shadow:var(--shadow); border:1px solid #ffffff22}
+    .cta.secondary{background:transparent; border:1px solid #ffffff24; color:var(--ink)}
+
+    /* Hero */
+    .hero{position:relative; overflow:hidden}
+    .hero .container{display:grid; grid-template-columns:1.2fr 1fr; gap:40px; padding:120px 0 80px}
+    .headline{font-family:"Playfair Display", serif; font-size:min(54px, 9vw); line-height:1.07; margin:0 0 16px}
+    .sub{color:var(--muted); font-size:18px}
+    .hero-card{
+      margin-top:20px; padding:22px; border-radius:var(--radius); background:linear-gradient(180deg, #ffffff0D, #ffffff06);
+      border:1px solid var(--stroke); box-shadow:var(--shadow)
+    }
+    .hero-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .badge{padding:8px 12px; border-radius:999px; border:1px solid #ffffff24; background:#ffffff10; color:#EDEBFA; font-size:13px}
+    .chakra-bar{height:10px; border-radius:999px; overflow:hidden; box-shadow:inset 0 0 0 1px #ffffff30; margin:18px 0 6px}
+    .chakra-bar span{display:block; height:100%; background:linear-gradient(90deg, var(--root), var(--sacral), var(--solar), var(--heart), var(--throat), var(--third), var(--crown))}
+
+    .hero-visual{
+      position:relative; border-radius:28px; overflow:hidden; min-height:440px; background:radial-gradient(800px 500px at 80% 20%, #6F69F622, transparent), linear-gradient(180deg, #0b0a10, #0b0a10);
+      border:1px solid var(--stroke); box-shadow:0 40px 120px #000a, inset 0 0 80px #6f69f60A
+    }
+    .orb{position:absolute; width:220px; height:220px; border-radius:50%; filter:blur(8px); opacity:.9; animation:float 12s ease-in-out infinite}
+    .orb.root{left:-30px; bottom:40px; background:radial-gradient(circle at 30% 30%, #fff4, #fff0 40%), var(--root)}
+    .orb.heart{left:50%; top:18%; transform:translateX(-50%); background:radial-gradient(circle at 30% 30%, #fff4, #fff0 40%), var(--heart)}
+    .orb.crown{right:-20px; top:34%; background:radial-gradient(circle at 30% 30%, #fff4, #fff0 40%), var(--crown)}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+
+    .glass{background:var(--glass); border:1px solid var(--stroke); border-radius:var(--radius); box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:96px 0; position:relative}
+    section .title{font-family:"Playfair Display", serif; font-size:40px; margin:0 0 14px}
+    section .lead{color:var(--muted); margin:0 0 28px}
+
+    .grid{display:grid; gap:24px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+
+    .card{padding:22px; border-radius:20px; background:linear-gradient(180deg, #ffffff0D, #ffffff05); border:1px solid var(--stroke)}
+    .card h3{margin:0 0 6px}
+    .card p{color:var(--muted); margin:0}
+
+    .service-icon{width:20px; height:20px; margin-right:10px; opacity:.9}
+    .chip{display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:999px; background:#ffffff0E; border:1px solid #ffffff24; color:#EDEBFA; font-size:13px}
+
+    .service{display:flex; flex-direction:column; gap:10px}
+    .service ul{margin:10px 0 0 0; padding-left:18px; color:var(--muted)}
+
+    .conditions .pill{display:inline-block; padding:10px 14px; border:1px solid #ffffff24; border-radius:999px; color:#EDEBFA; margin:8px; background:#ffffff10}
+
+    /* CTA + Footer */
+    .cta-block{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding:26px;}
+    .contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px}
+    form{display:grid; gap:14px}
+    input, textarea, select{
+      background:#0f1020; color:var(--ink); border:1px solid #ffffff22; border-radius:14px; padding:12px 14px; font:inherit; outline:none
+    }
+    input:focus, textarea:focus, select:focus{border-color:#8A7BFA}
+    textarea{min-height:120px}
+
+    footer{padding:40px 0; color:#A39FB9; border-top:1px solid #ffffff14}
+    .small{font-size:13px; color:#9A97AD}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero .container{grid-template-columns:1fr; padding:90px 0 60px}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    "name": "Holistic Cell Wellbeing",
+    "description": "Aura & Chakra Healing, Foot Reflexology, Acupuncture, and Holistic Health Consultation.",
+    "areaServed": ["Chennai", "Tamil Nadu", "India"],
+    "url": "https://www.example.com/",
+    "telephone": "+91-00000-00000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Wellness Street, Perambur",
+      "addressLocality": "Chennai",
+      "addressRegion": "TN",
+      "postalCode": "600011",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.facebook.com/", "https://www.instagram.com/", "https://www.linkedin.com/"
+    ],
+    "openingHours": "Mo-Su 08:00-20:00",
+    "priceRange": "₹₹"
+  }
+  </script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Holistic Cell Wellbeing</h1>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#booking">Book a Session</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="container">
+      <div>
+        <h2 class="headline">Balanced Chakras. Balanced Life.</h2>
+        <p class="sub">Grounding for the Root, flow for the Sacral, confidence for the Solar Plexus, compassion for the Heart, expression for the Throat, insight for the Third‑Eye, and connection for the Crown.</p>
+        <div class="hero-card">
+          <div class="chakra-bar" aria-hidden="true"><span style="width:100%"></span></div>
+          <p style="margin:0">Artificial Intelligence German Quantum Energy Healing · AYUSH Certified Yoga Teacher · Foot Reflexology Specialist · Acupuncturist · Holistic Health Consultant</p>
+          <div class="hero-badges">
+            <span class="badge">Personalized plans after a short consultation</span>
+            <span class="badge">Many clients feel lighter, calmer & more centered after the first session</span>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:16px">
+            <a class="cta" href="#booking">Get Personalized Plan</a>
+            <a class="cta secondary" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Aura & Chakra Visual">
+        <div class="orb root"></div>
+        <div class="orb heart" style="animation-delay: -2s"></div>
+        <div class="orb crown" style="animation-delay: -4s"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h3 class="title">Services</h3>
+      <p class="lead">Personalized, integrative care that blends energy work, traditional practices and modern insights. Sessions are tailored to your goals after a brief consultation.</p>
+
+      <div class="grid cols-2" style="align-items:start">
+        <div class="card service">
+          <div style="display:flex; align-items:center">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18" opacity=".6"/></svg>
+            <h3 style="margin:0">Aura & Chakra Healing</h3>
+          </div>
+          <ul>
+            <li>Energy scan and balancing</li>
+            <li>Guided meditation and breathwork</li>
+            <li>Crystal and essential oil support</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <div style="display:flex; align-items:center">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9" opacity=".6"/></svg>
+            <h3 style="margin:0">Foot Reflexology</h3>
+          </div>
+          <ul>
+            <li>Targeted pressure points for organs</li>
+            <li>Relief for stress, fatigue and pain</li>
+            <li>Improves circulation and sleep</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <div style="display:flex; align-items:center">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16"/><path d="M12 4v16" opacity=".6"/></svg>
+            <h3 style="margin:0">Acupuncture</h3>
+          </div>
+          <ul>
+            <li>Traditional and micro‑systems techniques</li>
+            <li>Drug‑free pain management</li>
+            <li>Supports digestive and hormonal balance</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <div style="display:flex; align-items:center">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 7h10v10H7z"/><path d="M7 12h10" opacity=".6"/></svg>
+            <h3 style="margin:0">Holistic Health Consultation</h3>
+          </div>
+          <ul>
+            <li>Root‑cause assessment</li>
+            <li>Lifestyle and nutrition guidance</li>
+            <li>Simple practices to sustain results</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card glass cta-block" style="margin-top:24px">
+        <div>
+          <h4 style="margin:0 0 6px">Not sure where to start?</h4>
+          <p class="small" style="margin:0">Book a 15‑minute discovery call. We’ll map your priorities and recommend a plan.</p>
+        </div>
+        <a class="cta" href="#booking">Book Discovery Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="container">
+      <h3 class="title">Our Approach</h3>
+      <p class="lead">A premium, structured experience that brings clarity and calm—without overwhelm.</p>
+      <div class="grid cols-4" style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px">
+        <div class="card">
+          <div class="chip">1 · Assess</div>
+          <h3>Understand</h3>
+          <p>Short intake + energy scan to clarify concerns, history and goals.</p>
+        </div>
+        <div class="card">
+          <div class="chip">2 · Plan</div>
+          <h3>Personalize</h3>
+          <p>Tailored session roadmap blending energy work, movement and lifestyle guidance.</p>
+        </div>
+        <div class="card">
+          <div class="chip">3 · Implement</div>
+          <h3>Restore</h3>
+          <p>Sessions combine chakra balancing, reflexology or acupuncture as appropriate.</p>
+        </div>
+        <div class="card">
+          <div class="chip">4 · Maintain</div>
+          <h3>Sustain</h3>
+          <p>Simple home practices + periodic check‑ins to reinforce progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS -->
+  <section id="conditions" class="conditions">
+    <div class="container">
+      <h3 class="title">Conditions We Help</h3>
+      <p class="lead">Safe, supportive care for adults and teenagers. We also offer preventive wellness plans.</p>
+      <div style="margin:-8px">
+        <span class="pill">Relationship issues</span>
+        <span class="pill">Anxiety issues</span>
+        <span class="pill">Sleep issues</span>
+        <span class="pill">Learning issues</span>
+        <span class="pill">Gall bladder stone</span>
+        <span class="pill">Kidney stone</span>
+        <span class="pill">Anger issues</span>
+        <span class="pill">Emotional issues</span>
+        <span class="pill">Phobia issues</span>
+      </div>
+      <p class="small" style="margin-top:16px">Note: Services support overall wellbeing and are not a substitute for licensed medical care. For urgent medical concerns, please consult a physician.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container grid cols-2">
+      <div>
+        <h3 class="title">About the Practitioner</h3>
+        <p class="lead">AYUSH Certified Yoga Teacher · Foot Reflexology Specialist · Acupuncturist · Holistic Health Consultant</p>
+        <p>We bring together traditional wisdom and thoughtful use of modern tools to support balance in body and mind. Each session focuses on clarity, calm and practical steps you can integrate into daily life.</p>
+        <div class="hero-badges">
+          <span class="badge">Private studio in Perambur, Chennai</span>
+          <span class="badge">In‑person & virtual sessions</span>
+          <span class="badge">Hygiene‑first environment</span>
+        </div>
+      </div>
+      <div class="card" style="min-height:280px; display:grid; place-items:center; background:radial-gradient(600px 400px at 70% 30%, #6F69F622, transparent)">
+        <div style="text-align:center">
+          <div style="font-size:52px; font-family:'Playfair Display', serif; letter-spacing:.5px">ॐ</div>
+          <p class="small" style="margin:6px 0 0">Calm · Clarity · Connection</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING / CONTACT -->
+  <section id="booking">
+    <div class="container contact-grid">
+      <div>
+        <h3 class="title">Book a Session</h3>
+        <p class="lead">Complete the form and we’ll confirm availability within 24 hours.</p>
+        <form id="bookingForm" class="glass" style="padding:20px">
+          <div class="grid cols-2">
+            <div>
+              <label class="small" for="name">Full Name</label>
+              <input id="name" name="name" required placeholder="Your full name" />
+            </div>
+            <div>
+              <label class="small" for="phone">Phone</label>
+              <input id="phone" name="phone" required placeholder="+91" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="small" for="email">Email</label>
+              <input id="email" type="email" name="email" required placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="small" for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="Aura & Chakra Healing">Aura & Chakra Healing</option>
+                <option value="Foot Reflexology">Foot Reflexology</option>
+                <option value="Acupuncture">Acupuncture</option>
+                <option value="Holistic Health Consultation">Holistic Health Consultation</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="small" for="message">Goals / Notes</label>
+            <textarea id="message" name="message" placeholder="Share any priorities or concerns"></textarea>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between">
+            <button type="submit" class="cta">Request Appointment</button>
+            <label class="small"><input type="checkbox" required style="transform:translateY(2px); margin-right:8px">I agree to the privacy policy</label>
+          </div>
+          <p id="formStatus" class="small" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+        </form>
+      </div>
+      <div id="contact" class="card">
+        <h3 style="margin-top:0">Contact</h3>
+        <p class="small">123 Wellness Street, Perambur, Chennai 600011</p>
+        <p class="small">Phone: +91‑00000‑00000 · Email: hello@example.com</p>
+        <div class="chakra-bar" aria-hidden="true"><span style="width:100%"></span></div>
+        <div class="grid cols-2" style="margin-top:10px">
+          <div class="card" style="background:#ffffff08">
+            <h4 style="margin:0 0 8px">Studio Hours</h4>
+            <p class="small" style="margin:0">Mon–Sun: 8:00 AM – 8:00 PM</p>
+          </div>
+          <div class="card" style="background:#ffffff08">
+            <h4 style="margin:0 0 8px">Sessions</h4>
+            <p class="small" style="margin:0">In‑person & virtual · Hindi/Tamil/English</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px">
+      <div class="small">© <span id="year"></span> Holistic Cell Wellbeing. All rights reserved.</div>
+      <div class="small">Privacy · Terms · Cancellations</div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.animate([
+          {opacity:0, transform:'translateY(18px)'},
+          {opacity:1, transform:'translateY(0)'}
+        ],{duration:700, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'}); io.unobserve(e.target);} 
+      })
+    }, {threshold:.15});
+    document.querySelectorAll('section .card, section .title, section .lead, .cta-block').forEach(el=>io.observe(el));
+
+    // Simple form handling (demo only)
+    const form = document.getElementById('bookingForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      statusEl.textContent = 'Submitting...';
+      try{
+        // In production, POST to your backend endpoint here.
+        await new Promise(r=>setTimeout(r, 900));
+        statusEl.textContent = 'Thanks! We will contact you soon to confirm your appointment.';
+        form.reset();
+      }catch(err){
+        statusEl.textContent = 'Something went wrong. Please try again or contact us directly.';
+      }
+    });
+
+    // Smooth scroll for in‑page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
